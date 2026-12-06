@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EoCD: Encoder-only Remote Sensing Change Detection</title>
+  <title>Revisiting the Efficient Architectures for Remote Sensing Change Detection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -274,13 +274,14 @@
 
 <!-- HERO -->
 <header class="hero">
-  <h1>EoCD: <em>Encoder-only</em> Remote Sensing<br>Change Detection</h1>
+  <h1>Revisiting the <em>Efficient Architectures</em> for<br>Remote Sensing Change Detection</h1>
+  <div class="venue">WACV 2027 Workshop on Computer Vision for Earth Observation Applications &nbsp;·&nbsp; Accepted</div>
 
   <div class="authors">
     <a href="#">Mubashir Noman</a><sup>1</sup>,&nbsp;
-    <a href="#">Mustansar Fiaz</a><sup>2</sup>,&nbsp;
-    <a href="#">Hiyam Debary</a><sup>2</sup>,&nbsp;
+    <a href="https://mustansarfiaz.github.io/" target="_blank">Mustansar Fiaz</a><sup>2</sup>,&nbsp;
     <a href="#">Abdul Hannan</a><sup>3</sup>,&nbsp;
+    <a href="#">Hiyam Debary</a><sup>2</sup>,&nbsp;
     <a href="#">Shah Nawaz</a><sup>4</sup>,&nbsp;
     <a href="#">Fahad Shahbaz Khan</a><sup>1</sup>,&nbsp;
     <a href="#">Salman Khan</a><sup>1</sup>
@@ -288,7 +289,7 @@
   <div class="affiliations">
     <sup>1</sup>MBZUAI, UAE &nbsp;·&nbsp;
     <sup>2</sup>IBM Research, UAE &nbsp;·&nbsp;
-    <sup>3</sup>University of Trento, Italy &nbsp;·&nbsp;
+    <sup>3</sup>Fondazione Bruno Kessler, Italy &nbsp;·&nbsp;
     <sup>4</sup>Johannes Kepler University Linz, Austria
   </div>
 
@@ -319,23 +320,23 @@
       <div class="contrib-grid">
         <div class="contrib-card">
           <div class="contrib-num">01 —</div>
-          <h3>Encoder-only CD Framework</h3>
-          <p>EoCD is a simple and efficient change detection model based on early fusion that entirely eliminates the need for a sophisticated decoder.</p>
+          <h3>EFENet: Early-fusion, Decoder-free CD</h3>
+          <p>EFENet is a simple and efficient change detection model that fuses the bitemporal images early and eliminates the need for a heavy change detection decoder.</p>
         </div>
         <div class="contrib-card">
           <div class="contrib-num">02 —</div>
           <h3>Parameter-free EMFF</h3>
-          <p>The Efficient Multiscale Feature Fusion module contains no learnable parameters yet effectively aggregates multiscale encoder features for optimal CD performance.</p>
+          <p>The Effective Multiscale Feature Fusion (EMFF) module has no learnable parameters, yet aggregates multiscale encoder features with emphasis on semantic information.</p>
         </div>
         <div class="contrib-card">
           <div class="contrib-num">03 —</div>
-          <h3>Encoder Dominance Insight</h3>
-          <p>We demonstrate that CD performance is predominantly dependent on the encoder, making the decoder an additional and often unnecessary component — a new direction for the RS community.</p>
+          <h3>Impact of the Encoder</h3>
+          <p>We analyse how different encoder networks affect change detection performance, showing that the encoder drives most of the accuracy and the heavy decoder is often unnecessary.</p>
         </div>
         <div class="contrib-card">
           <div class="contrib-num">04 —</div>
-          <h3>Broad Encoder Compatibility</h3>
-          <p>Experiments with CNN, ViT, and Swin-based encoders confirm EoCD achieves the optimal balance between performance and prediction speed across architectures.</p>
+          <h3>Knowledge Distillation &amp; Broad Evaluation</h3>
+          <p>A frozen HyRet-Change teacher guides the compact student during training only. Experiments on four CD datasets with several encoders show the best balance of accuracy and speed.</p>
         </div>
       </div>
     </div>
@@ -352,7 +353,7 @@
           Comparison of various CD frameworks.
           (a) In late fusion, I<sup>pre</sup> and I<sup>post</sup> are fed to a Siamese encoder causing the backbone to process each image separately, leading to increased computational cost.
           (b) Early fusion prevents this by concatenating the bitemporal images before passing to the backbone; however, the sophisticated decoder still adds undesirable complexity.
-          (c) EoCD introduces a simple design that bypasses the extra overhead of the Siamese encoder and sophisticated decoder.
+          (c) EFENet introduces a simple design that bypasses the extra overhead of the Siamese encoder and sophisticated decoder.
         </p>
       </div>
     </div>
@@ -362,10 +363,10 @@
   <section id="method">
     <div class="reveal">
       <div class="section-label">Method</div>
-      <h2>EoCD Training Paradigm</h2>
+      <h2>EFENet Training Paradigm</h2>
       <div class="fig-wrap">
-        <img src="https://raw.githubusercontent.com/mustansarfiaz/EoCD/main/images/main_framework.png" alt="EoCD architecture" style="max-width:100%;border-radius:4px;border:1px solid var(--border);" />
-        <p class="fig-cap">Overall architecture of the proposed EoCD. It characterizes a student–teacher framework with a decoder-less student network. The student network performs early fusion of temporal images and optimally combines the multiscale representations, thereby significantly improving the efficiency of the network.</p>
+        <img src="https://raw.githubusercontent.com/mustansarfiaz/EoCD/main/images/main_framework.png" alt="EFENet architecture" style="max-width:100%;border-radius:4px;border:1px solid var(--border);" />
+        <p class="fig-cap">Overall architecture of the proposed EFENet. A frozen HyRet-Change teacher guides a decoder-free student network during training only (cross-entropy, BCE on intermediate features, and MAE between teacher and student predictions). The student network performs early fusion of temporal images and optimally combines the multiscale representations, thereby significantly improving the efficiency of the network.</p>
       </div>
     </div>
   </section>
@@ -375,12 +376,12 @@
     <div class="reveal">
       <div class="section-label">Results</div>
       <h2>State-of-the-art on LEVIR-CD</h2>
-      <p>Performance comparison of state-of-the-art methods on LEVIR-CD. FLOPs and latency are computed using RGB image size of 224×224. EoCD achieves superior performance in IoU, F1, and overall accuracy while showing favorable efficiency against existing approaches.</p>
+      <p>Performance comparison of state-of-the-art methods on LEVIR-CD. FLOPs and latency are computed using RGB image size of 224×224. EFENet achieves superior performance in IoU, F1, and overall accuracy while showing favorable efficiency against existing approaches.</p>
 
       <div class="table-legend">
         <div class="leg-item"><div class="leg-box" style="background:var(--best-bg);border:1px solid #93c5fd;"></div>Best result</div>
         <div class="leg-item"><div class="leg-box" style="background:var(--second-bg);border:1px solid #bfdbfe;"></div>Second best</div>
-        <div class="leg-item"><div class="leg-box" style="background:var(--ours-bg);border:1px solid var(--ours-border);"></div>EoCD (Ours)</div>
+        <div class="leg-item"><div class="leg-box" style="background:var(--ours-bg);border:1px solid var(--ours-border);"></div>EFENet (Ours)</div>
       </div>
 
       <div class="table-scroll">
@@ -411,9 +412,9 @@
             <tr><td>RHighNet †</td><td>ResNet-50 + ViT-B/16</td><td>120.80</td><td>69.47</td><td>98.9</td><td>84.01</td><td>91.31</td><td class="second">99.13</td></tr>
             <tr><td>SFEARNet</td><td>SegFormer</td><td class="best">5.56</td><td class="second">3.64</td><td>26.7</td><td>83.23</td><td>90.85</td><td>99.07</td></tr>
             <tr><td>DSFDcd</td><td>U-Net</td><td>8.94</td><td class="dash">—</td><td class="dash">—</td><td>80.34</td><td>89.11</td><td>98.93</td></tr>
-            <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td>mit-b1</td><td>13.37</td><td class="best">2.49</td><td class="second">8.1</td><td>83.20</td><td>90.83</td><td>99.08</td></tr>
-            <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td>ResNet-34</td><td>21.50</td><td>4.39</td><td class="best">3.8</td><td>83.33</td><td>90.91</td><td>99.09</td></tr>
-            <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td>FocalNet-T</td><td>30.32</td><td>6.46</td><td>12.1</td><td class="best">84.78</td><td class="best">91.76</td><td class="best">99.17</td></tr>
+            <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td>mit-b1</td><td>13.37</td><td class="best">2.49</td><td class="second">8.1</td><td>83.20</td><td>90.83</td><td>99.08</td></tr>
+            <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td>ResNet-34</td><td>21.50</td><td>4.39</td><td class="best">3.8</td><td>83.33</td><td>90.91</td><td>99.09</td></tr>
+            <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td>FocalNet-T</td><td>30.32</td><td>6.46</td><td>12.1</td><td class="best">84.78</td><td class="best">91.76</td><td class="best">99.17</td></tr>
           </tbody>
         </table>
       </div>
@@ -430,7 +431,7 @@
         <div class="sub-table-wrap">
           <div class="section-label">Results</div>
           <h2>State-of-the-art on CDD-CD</h2>
-          <p>EoCD achieves superior performance across all metrics on the CDD-CD dataset.</p>
+          <p>EFENet achieves superior performance across all metrics on the CDD-CD dataset.</p>
           <div class="table-scroll">
             <table>
               <thead><tr><th>Method</th><th>IoU (%)</th><th>F1 (%)</th><th>Acc (%)</th></tr></thead>
@@ -447,7 +448,7 @@
                 <tr><td>EATDer</td><td class="dash">—</td><td>95.97</td><td>98.97</td></tr>
                 <tr><td>ELGCNet-LW</td><td>93.48</td><td>96.63</td><td>99.21</td></tr>
                 <tr><td>RHighNet</td><td class="second">94.65</td><td class="second">97.25</td><td class="second">99.35</td></tr>
-                <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td class="best">94.83</td><td class="best">97.34</td><td class="best">99.37</td></tr>
+                <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td class="best">94.83</td><td class="best">97.34</td><td class="best">99.37</td></tr>
               </tbody>
             </table>
           </div>
@@ -457,7 +458,7 @@
         <div class="sub-table-wrap">
           <div class="section-label">Results</div>
           <h2>State-of-the-art on SYSU-CD</h2>
-          <p>EoCD performs significantly better compared to existing CD methods on SYSU-CD.</p>
+          <p>EFENet performs significantly better compared to existing CD methods on SYSU-CD.</p>
           <div class="table-scroll">
             <table>
               <thead><tr><th>Method</th><th>IoU (%)</th><th>F1 (%)</th><th>Acc (%)</th></tr></thead>
@@ -471,7 +472,7 @@
                 <tr><td>RHighNet</td><td>67.53</td><td>80.62</td><td class="second">91.33</td></tr>
                 <tr><td>STRobustNet</td><td>67.59</td><td>80.66</td><td>91.13</td></tr>
                 <tr><td>LCD-Net</td><td class="second">68.38</td><td class="second">81.22</td><td class="dash">—</td></tr>
-                <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td class="best">68.67</td><td class="best">81.42</td><td class="best">91.67</td></tr>
+                <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td class="best">68.67</td><td class="best">81.42</td><td class="best">91.67</td></tr>
               </tbody>
             </table>
           </div>
@@ -486,7 +487,7 @@
     <div class="reveal">
       <div class="section-label">Results</div>
       <h2>State-of-the-art on WHU-CD</h2>
-      <p>EoCD exhibits substantial progress across all metrics on WHU-CD, indicating better capabilities to capture semantic changes.</p>
+      <p>EFENet exhibits substantial progress across all metrics on WHU-CD, indicating better capabilities to capture semantic changes.</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Method</th><th>IoU (%)</th><th>F1 (%)</th><th>Accuracy (%)</th></tr></thead>
@@ -502,7 +503,7 @@
             <tr><td>ScratchFormer</td><td>84.97</td><td>91.89</td><td>99.37</td></tr>
             <tr><td>ConvFormer-CD</td><td>85.41</td><td>92.13</td><td>99.26</td></tr>
             <tr><td>SFEARNet</td><td class="second">85.81</td><td class="second">92.36</td><td class="second">99.38</td></tr>
-            <tr class="ours"><td>EoCD <span class="ours-tag">Ours</span></td><td class="best">87.17</td><td class="best">93.15</td><td class="best">99.47</td></tr>
+            <tr class="ours"><td>EFENet <span class="ours-tag">Ours</span></td><td class="best">87.17</td><td class="best">93.15</td><td class="best">99.47</td></tr>
           </tbody>
         </table>
       </div>
@@ -515,8 +516,8 @@
       <div class="section-label">Qualitative Analysis</div>
       <h2>Qualitative Comparison</h2>
       <div class="fig-wrap">
-        <img src="https://raw.githubusercontent.com/mustansarfiaz/EoCD/main/images/qualitative_comparison.png" alt="Qualitative comparison of EoCD with BIT, ChangeFormer, and ELGC-Net" style="max-width:100%;border-radius:4px;border:1px solid var(--border);" />
-        <p class="fig-cap">Qualitative comparison of EoCD with BIT, ChangeFormer, and ELGC-Net CD methods. Data samples shown from row one to four correspond to LEVIR-CD, CDD-CD, SYSU-CD, and WHU-CD datasets, respectively. Notably, our approach demonstrates its capabilities to better detect the semantic changes highlighted in the yellow dotted boxes compared to existing methods.</p>
+        <img src="https://raw.githubusercontent.com/mustansarfiaz/EoCD/main/images/qualitative_comparison.png" alt="Qualitative comparison of EFENet with BIT, ChangeFormer, and ELGC-Net" style="max-width:100%;border-radius:4px;border:1px solid var(--border);" />
+        <p class="fig-cap">Qualitative comparison of EFENet with BIT, ChangeFormer, and ELGC-Net CD methods. Data samples shown from row one to four correspond to LEVIR-CD, CDD-CD, SYSU-CD, and WHU-CD datasets, respectively. Notably, our approach demonstrates its capabilities to better detect the semantic changes highlighted in the yellow dotted boxes compared to existing methods.</p>
       </div>
     </div>
   </section>
@@ -527,14 +528,16 @@
       <h2>BibTeX</h2>
       <div class="bibtex-block">
         <button class="copy-btn" onclick="copyBib(this)">Copy</button>
-        <pre id="bib">@article{noman2026eocd,
-  title   = {EoCD: Encoder only Remote Sensing Change Detection},
-  author  = {Noman, Mubashir and Fiaz, Mustansar and Debary, Hiyam
-             and Hannan, Abdul and Nawaz, Shah and Khan, Fahad Shahbaz
-             and Khan, Salman},
-  journal = {arXiv preprint arXiv:2602.05882},
-  year    = {2026},
-  url     = {https://arxiv.org/abs/2602.05882}
+        <pre id="bib">@inproceedings{noman2027revisiting,
+  title     = {Revisiting the Efficient Architectures for Remote Sensing
+               Change Detection},
+  author    = {Noman, Mubashir and Fiaz, Mustansar and Hannan, Abdul
+               and Debary, Hiyam and Nawaz, Shah and Khan, Fahad Shahbaz
+               and Khan, Salman},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications
+               of Computer Vision (WACV) Workshops},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2602.05882}
 }</pre>
       </div>
     </div>
@@ -543,7 +546,7 @@
 </div>
 
 <footer>
-  <p>© 2026 EoCD Authors. All rights reserved.</p>
+  <p>© 2027 The Authors. Accepted at the WACV 2027 Workshop on Computer Vision for Earth Observation Applications.</p>
 </footer>
 
 <script>
